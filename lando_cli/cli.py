@@ -338,7 +338,8 @@ def get_commit_patches(commits: list[str], repo: Path) -> list[bytes]:
     patches = []
     for idx, commit in enumerate(commits):
         patch = git_run_bytes(
-            ["format-patch", commit, "-1", "--always", "--stdout"], repo
+            ["format-patch", commit, "-1", "--always", "--stdout", "--no-signature"],
+            repo,
         )
         patches.append(patch)
 
